@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumio-winpath"
-version = "0.1.1"
+version = "0.1.2"
 description = "Audit and clean your PATH: missing folders, duplicates, undefined variables, hidden programs. Windows first."
 readme = "README.md"
 license = { text = "MIT" }

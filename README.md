@@ -10,20 +10,32 @@ No dependencies. Python 3.10 or newer.
 
 ## Install
 
+Download the wheel from the [latest release](https://github.com/lumiocraft/lumio-winpath/releases/latest), verify it against `SHA256SUMS`, then install it:
+
+```
+pip install lumio_winpath-0.1.2-py3-none-any.whl
+```
+
+Python 3.10 or newer is required either way. The wheel needs no Git and no compiler, which is the shortest route on a Windows machine that does not have Git installed.
+
+From a source checkout instead:
+
 ```
 pip install git+https://github.com/lumiocraft/lumio-winpath
 ```
-
-Or download the wheel from the [latest release](https://github.com/lumiocraft/lumio-winpath/releases/latest) and verify it against `SHA256SUMS`.
 
 ## Use
 
 ```
 lumio-winpath                 # audit user and system PATH
-lumio-winpath --fix           # also print the cleaned value (changes nothing)
-lumio-winpath --apply         # write the cleaned USER PATH, saving a backup first
+lumio-winpath --fix           # show the cleaned value and every entry it would remove (changes nothing)
+lumio-winpath --apply         # write the cleaned USER PATH, after showing the removals and asking for confirmation
 lumio-winpath --path "C:\a;C:\b"   # analyze any PATH string
 ```
+
+With `--apply`: `--yes` skips the confirmation question, `--drop-unavailable` also removes entries on a drive or network share that is not reachable right now, and `--force` is needed to write a result that empties PATH or removes most of it.
+
+Exit codes: `0` no problems found, `1` problems found (or nothing written), `2` usage error or a refused write.
 
 ## What it finds
 
@@ -37,7 +49,10 @@ lumio-winpath --path "C:\a;C:\b"   # analyze any PATH string
 ## Safety
 
 - `--fix` only prints. `--apply` only touches the user PATH, never the machine PATH.
-- `--apply` saves your old value to `path-backup-user-<time>.txt` in your home folder first.
+- `--apply` shows the exact list of entries it will remove, then asks you to type `yes`. Nothing is written until you do.
+- `--apply` saves your old value to `path-backup-user-<time>.txt` in your home folder first, and prints where that file is.
+- It refuses to write a PATH that would be empty, and refuses when the change would remove most of the entries, unless you pass `--force`.
+- Entries on a drive or network share that is not reachable right now are kept. An unplugged USB disk or an offline `\\server\share` is not a dead folder, and the entry works again when the drive comes back. Use `--drop-unavailable` if you really want those removed.
 - `%VARIABLES%` stay as variables, and the registry type stays expandable.
 - Variables that are not defined are dropped, so check the printed result when you rely on a variable set later at runtime.
 

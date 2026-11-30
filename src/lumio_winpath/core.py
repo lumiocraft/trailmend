@@ -22,6 +22,7 @@ class Entry:
 class Report:
     entries: list = field(default_factory=list)
     missing: list = field(default_factory=list)       # directory does not exist
+    unavailable: list = field(default_factory=list)   # drive or network share is not reachable right now
     duplicates: list = field(default_factory=list)    # (entry, first_index)
     empty: list = field(default_factory=list)         # blank items
     quoted: list = field(default_factory=list)        # wrapped in quotes
@@ -32,8 +33,16 @@ class Report:
 
     @property
     def problems(self):
-        return (len(self.missing) + len(self.duplicates) + len(self.empty) + len(self.quoted)
-                + len(self.relative) + len(self.unresolved))
+        return (len(self.missing) + len(self.unavailable) + len(self.duplicates) + len(self.empty)
+                + len(self.quoted) + len(self.relative) + len(self.unresolved))
+
+
+@dataclass
+class Plan:
+    """What cleaning would do, without doing it."""
+    value: str                    # the cleaned PATH
+    removed: list = field(default_factory=list)        # [(raw entry, reason)]
+    kept_unavailable: list = field(default_factory=list)  # entries on a drive/share that is not reachable
 
 
 def split_path(value, sep=";"):
@@ -52,6 +61,23 @@ def normalize(p, windows=True):
         p = ntpath.normpath(p) if p else p
         return p.rstrip("\\").lower() if len(p) > 3 else p.lower()
     return posixpath.normpath(p) if p else p
+
+
+def root_unreachable(p, exists=os.path.isdir):
+    """True when the entry lives on a drive or network share that is not reachable right now.
+
+    An unplugged USB disk or a disconnected \\\\server\\share is not a dead folder: those entries
+    come back the moment the drive does, so they must never be deleted by default.
+    """
+    p = p.strip().strip('"')
+    if p.startswith("\\\\"):
+        parts = [x for x in p.split("\\") if x]
+        if len(parts) >= 2:
+            return not exists("\\\\" + parts[0] + "\\" + parts[1])
+        return False
+    if len(p) >= 2 and p[1] == ":":
+        return not exists(p[:2] + "\\")
+    return False
 
 
 def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, pathext=PATHEXT_DEFAULT):
@@ -78,8 +104,12 @@ def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, p
             r.duplicates.append((e, seen[key]))
         else:
             seen[key] = i
-        if not exists(key.strip('"') if not windows else e.expanded.strip().strip('"')):
-            r.missing.append(e)
+        target = key.strip('"') if not windows else e.expanded.strip().strip('"')
+        if not exists(target):
+            if windows and root_unreachable(target, exists):
+                r.unavailable.append(e)
+            else:
+                r.missing.append(e)
     if listdir:
         winners = {}
         for key, i in sorted(seen.items(), key=lambda kv: kv[1]):
@@ -99,24 +129,44 @@ def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, p
     return r
 
 
-def cleaned(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True):
-    """Return PATH without blanks, duplicates and (optionally) missing dirs. Keeps order and %VARS%."""
+def plan(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False):
+    """Work out the cleaned PATH and exactly which entries would go, and why.
+
+    Entries on an unreachable drive or network share are kept unless drop_unavailable is set.
+    """
     env = env if env is not None else dict(os.environ)
     sep = ";" if windows else ":"
     out, seen = [], set()
+    removed, kept_unavailable = [], []
     for raw in split_path(value, sep):
         s = raw.strip()
         if not s:
+            removed.append((raw, "empty item"))
             continue
         s = s.strip('"') if s.startswith('"') and s.endswith('"') else s
         ex = expand(s, env)
         if VAR.search(ex):
+            removed.append((raw, "undefined variable"))
             continue
         key = normalize(ex, windows)
         if key in seen:
-            continue
-        if drop_missing and not exists(ex):
+            removed.append((raw, "duplicate"))
             continue
         seen.add(key)
+        if drop_missing and not exists(ex):
+            if root_unreachable(ex, exists):
+                if not drop_unavailable:
+                    kept_unavailable.append(raw)
+                else:
+                    removed.append((raw, "drive or share not reachable"))
+                    continue
+            else:
+                removed.append((raw, "folder does not exist"))
+                continue
         out.append(s)
-    return sep.join(out)
+    return Plan(sep.join(out), removed, kept_unavailable)
+
+
+def cleaned(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False):
+    """Return PATH without blanks, duplicates and (optionally) missing dirs. Keeps order and %VARS%."""
+    return plan(value, env, windows, exists, drop_missing, drop_unavailable).value
