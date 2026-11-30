@@ -9,7 +9,7 @@ No dependencies. Python 3.8 or newer.
 ## Install
 
 ```
-pip install git+https://github.com/botyoiu852/lumio-winpath
+pip install git+https://github.com/lumiocraft/lumio-winpath
 ```
 
 ## Use
