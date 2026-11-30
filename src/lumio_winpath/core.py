@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ntpath
 import os
+import posixpath
 import re
 from dataclasses import dataclass, field
 
@@ -50,7 +51,7 @@ def normalize(p, windows=True):
     if windows:
         p = ntpath.normpath(p) if p else p
         return p.rstrip("\\").lower() if len(p) > 3 else p.lower()
-    return os.path.normpath(p) if p else p
+    return posixpath.normpath(p) if p else p
 
 
 def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, pathext=PATHEXT_DEFAULT):
@@ -70,7 +71,7 @@ def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, p
             r.unresolved.append(e)
             continue
         key = normalize(e.expanded, windows)
-        isabs = ntpath.isabs(key) if windows else os.path.isabs(key)
+        isabs = ntpath.isabs(key) if windows else posixpath.isabs(key)
         if not isabs:
             r.relative.append(e)
         if key in seen:
