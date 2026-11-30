@@ -112,6 +112,10 @@ def main(argv=None):
         total += r.problems
         if not (a.fix or a.apply):
             continue
+        if a.apply and os.name == "nt" and scope != "user":
+            print(f"\n  {scope} PATH is reported only. --apply never writes it (it needs admin rights);"
+                  f" use --fix to preview a cleaned {scope} PATH.")
+            continue
         entries = [x for x in value.split(";") if x.strip()]
         pl = plan(value, windows=windows, drop_missing=not a.keep_missing,
                   drop_unavailable=a.drop_unavailable)
@@ -123,13 +127,13 @@ def main(argv=None):
         removing_most = len(pl.removed) >= 3 and len(pl.removed) * 2 >= max(len(entries), 1)
         if a.apply and removing_all and not a.force:
             print("  Refusing to write: the cleaned PATH would be empty, which breaks every command.\n"
-                  "  Nothing was written. Re-run with --keep-missing, or with --force if you really mean it.",
+                  "  Nothing was written to this PATH. Re-run with --keep-missing, or with --force if you really mean it.",
                   file=sys.stderr)
             return 2
         if a.apply and removing_most and not a.force:
             print(f"  Refusing to write: this removes {len(pl.removed)} of {len(entries)} entries."
                   f" If a drive is unplugged or a network share is offline, connect it and re-run first.\n"
-                  f"  Nothing was written. Re-run with --force to go ahead.", file=sys.stderr)
+                  f"  Nothing was written to this PATH. Re-run with --force to go ahead.", file=sys.stderr)
             return 2
         if a.apply and scope == "user" and os.name == "nt":
             if not a.yes:
