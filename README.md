@@ -1,16 +1,20 @@
 # lumio-winpath
 
+[![CI](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-winpath)](https://github.com/lumiocraft/lumio-winpath/releases)
+
 Your Windows PATH is probably a mess. Installers add folders and never remove them. Uninstalled programs leave dead entries. The same folder shows up three times. A variable like `%JAVA_HOME%` points at nothing. And somewhere, an old `python.exe` hides the new one because its folder comes first.
 
 `lumio-winpath` reads your real user and system PATH and tells you exactly what is wrong. It can print a cleaned PATH, or write it for you after saving a backup.
 
-No dependencies. Python 3.8 or newer.
+No dependencies. Python 3.10 or newer.
 
 ## Install
 
 ```
 pip install git+https://github.com/lumiocraft/lumio-winpath
 ```
+
+Or download the wheel from the [latest release](https://github.com/lumiocraft/lumio-winpath/releases/latest) and verify it against `SHA256SUMS`.
 
 ## Use
 
@@ -53,5 +57,7 @@ python -m unittest discover -s tests -v
 ```
 
 The CI runs the tests on Linux and Windows.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
 
 MIT licensed. Made by Lumio.
