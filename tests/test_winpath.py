@@ -83,10 +83,11 @@ class T(unittest.TestCase):
         self.assertIn("empty item", reasons)
 
     def test_apply_refuses_to_empty_path(self):
+        # undefined variables are always dropped, so this cleans to nothing on every platform
         from lumio_winpath.cli import main
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            rc = main(["--path", r"D:\a;D:\b", "--apply", "--yes", "--drop-unavailable"])
+            rc = main(["--path", r"%NOPE_A%\bin;%NOPE_B%\bin", "--apply", "--yes"])
         self.assertEqual(rc, 2)
         self.assertIn("Refusing to write", err.getvalue())
 
