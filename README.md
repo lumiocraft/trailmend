@@ -39,7 +39,11 @@ lumio-winpath --path "C:\a;C:\b"   # analyze any PATH string
 
 ## Screenshots
 
-See the `docs` folder: real output captured from a Windows runner in CI.
+Real output from a Windows CI runner (GitHub Actions, windows-latest):
+
+![Audit of a real Windows PATH](docs/audit.png)
+
+![Cleaning a PATH](docs/fix.png)
 
 ## Develop
 
