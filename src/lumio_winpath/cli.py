@@ -112,7 +112,7 @@ def main(argv=None):
         total += r.problems
         if not (a.fix or a.apply):
             continue
-        if a.apply and os.name == "nt" and scope != "user":
+        if a.apply and os.name == "nt" and scope == "machine":
             print(f"\n  {scope} PATH is reported only. --apply never writes it (it needs admin rights);"
                   f" use --fix to preview a cleaned {scope} PATH.")
             continue
