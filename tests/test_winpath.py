@@ -99,6 +99,45 @@ class T(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertIn("Refusing to write", err.getvalue())
 
+    def _apply_with_fake_registry(self, user, machine, extra=()):
+        """Run --apply against a fake registry. Never touches the real PATH or the real home folder."""
+        import os
+        import tempfile
+        from unittest import mock
+        from lumio_winpath import cli
+        written = []
+        out, err = io.StringIO(), io.StringIO()
+        with tempfile.TemporaryDirectory() as home, \
+                mock.patch.object(os, "name", "nt"), \
+                mock.patch.object(os.path, "expanduser", lambda p: home), \
+                mock.patch.object(cli, "read_scopes", lambda: {"user": user, "machine": machine}), \
+                mock.patch.object(cli, "write_user_path", lambda v: written.append(v)), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = cli.main(["--apply", "--yes", "--keep-missing", *extra])
+        return rc, written, out.getvalue(), err.getvalue()
+
+    def test_apply_writes_user_scope_even_if_machine_scope_would_be_refused(self):
+        # Regression: the machine scope used to be planned too, so a user write could succeed
+        # and then the run printed "Nothing was written" and exited 2.
+        rc, written, out, err = self._apply_with_fake_registry(
+            r"C:\Tools;C:\Tools;C:\Users\me\bin", r"%NOPE_A%\bin;%NOPE_B%\bin")
+        self.assertEqual(written, [r"C:\Tools;C:\Users\me\bin"])
+        self.assertNotIn("Refusing", err)
+        self.assertNotIn("Nothing was written", out + err)
+        self.assertIn("never writes it", out)
+
+    def test_apply_never_writes_machine_scope(self):
+        rc, written, out, err = self._apply_with_fake_registry(
+            r"C:\Tools", r"C:\Windows;C:\Windows;%NOPE%\x")
+        self.assertEqual(written, [])
+        self.assertIn("machine PATH is reported only", out)
+
+    def test_apply_refusal_on_user_scope_writes_nothing(self):
+        rc, written, out, err = self._apply_with_fake_registry(r"%NOPE_A%\bin;%NOPE_B%\bin", r"C:\Windows")
+        self.assertEqual(rc, 2)
+        self.assertEqual(written, [])
+        self.assertIn("Nothing was written", err)
+
 
 if __name__ == "__main__":
     unittest.main()

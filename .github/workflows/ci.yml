@@ -18,3 +18,23 @@ jobs:
         continue-on-error: true
       - run: lumio-winpath --path "C:\Windows;C:\Windows;C:\DoesNotExist" --fix
         continue-on-error: true
+  registry-smoke:
+    # Disposable GitHub runner only: this writes that runner's own user PATH, never a person's.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Apply to the runner user PATH and read it back
+        shell: pwsh
+        run: |
+          $dup = "C:\Windows;C:\Windows;C:\Windows\System32"
+          [Environment]::SetEnvironmentVariable("Path", $dup, "User")
+          lumio-winpath --apply --yes --keep-missing
+          $now = [Environment]::GetEnvironmentVariable("Path", "User")
+          Write-Output "user PATH now: $now"
+          if ($now -ne "C:\Windows;C:\Windows\System32") { throw "unexpected user PATH: $now" }
+          if (-not (Get-ChildItem "$HOME\path-backup-user-*.txt")) { throw "no backup file" }
+          exit 0

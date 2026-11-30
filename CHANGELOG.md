@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- Fix: `--apply` on Windows now plans and writes only the user PATH. Before, the machine PATH was planned too, so a refusal for the machine PATH could print "Nothing was written" and exit 2 after the user PATH had already been written. The machine PATH is reported, never written.
+- Refusal messages now say "Nothing was written to this PATH".
+- Regression tests for user write plus machine refusal, machine never written, and user refusal (fake registry, the real PATH is never touched).
+- CI: a Windows-only job runs the real registry write on the disposable runner's own user PATH and reads it back.
+- Honest coverage note in the README: the registry write is exercised only by that CI job and by mocked tests; it was not run on a personal Windows machine by the author.
+
 ## 0.1.2
 
 - Data-loss guardrails for `--apply`: it now lists every entry it will remove, asks for confirmation (`--yes` to skip), refuses to write an empty PATH, and refuses changes that would remove most of the entries unless `--force` is passed.
