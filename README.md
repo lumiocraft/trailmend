@@ -48,6 +48,7 @@ Exit codes: `0` no problems found, `1` problems found (or nothing written), `2` 
 
 ## Safety
 
+- Coverage: the registry read/write code is tested with a fake registry on every platform, and by a CI job that writes and reads back the user PATH on a disposable GitHub Windows runner. It has not been tested by the author on a personal Windows machine, so keep the backup file it writes.
 - `--fix` only prints. `--apply` only touches the user PATH, never the machine PATH.
 - `--apply` shows the exact list of entries it will remove, then asks you to type `yes`. Nothing is written until you do.
 - `--apply` saves your old value to `path-backup-user-<time>.txt` in your home folder first, and prints where that file is.
