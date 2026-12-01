@@ -1,6 +1,6 @@
 # lumio-winpath
 
-[![CI](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-winpath)](https://github.com/lumiocraft/lumio-winpath/releases)
+[![CI](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2ea44f) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-winpath?color=555555)](https://github.com/lumiocraft/lumio-winpath/releases)
 
 Your Windows PATH is probably a mess. Installers add folders and never remove them. Uninstalled programs leave dead entries. The same folder shows up three times. A variable like `%JAVA_HOME%` points at nothing. And somewhere, an old `python.exe` hides the new one because its folder comes first.
 
