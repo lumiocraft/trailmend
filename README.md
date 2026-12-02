@@ -77,3 +77,7 @@ The CI runs the tests on Linux and Windows.
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
 
 MIT licensed. Made by Lumio.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
