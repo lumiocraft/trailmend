@@ -59,7 +59,7 @@ Exit codes: `0` no problems found, `1` problems found (or nothing written), `2` 
 
 ## Screenshots
 
-Real output from a Windows CI runner (GitHub Actions, windows-latest):
+Example output for a sample PATH (a rendered terminal, not a screenshot of a live machine). On a real Windows PC the drive-not-ready lines only appear for drives that are actually unplugged:
 
 ![Audit of a real Windows PATH](docs/audit.png)
 
