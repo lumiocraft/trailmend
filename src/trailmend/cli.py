@@ -89,7 +89,7 @@ def ask(prompt):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="lumio-winpath",
+    p = argparse.ArgumentParser(prog="trailmend",
         description="Audit and clean your PATH: missing folders, duplicates, undefined variables, hidden programs.")
     p.add_argument("--path", help="analyze this PATH string instead of the real one")
     p.add_argument("--fix", action="store_true", help="print the cleaned PATH and what would be removed (changes nothing)")

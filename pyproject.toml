@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lumio-winpath"
+name = "trailmend"
 version = "0.1.3"
 description = "Audit and clean your PATH: missing folders, duplicates, undefined variables, hidden programs. Windows first."
 readme = "README.md"
@@ -18,12 +18,12 @@ classifiers = [
 requires-python = ">=3.10"
 
 [project.urls]
-Homepage = "https://github.com/lumiocraft/lumio-winpath"
-Issues = "https://github.com/lumiocraft/lumio-winpath/issues"
-Changelog = "https://github.com/lumiocraft/lumio-winpath/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/lumiocraft/trailmend"
+Issues = "https://github.com/lumiocraft/trailmend/issues"
+Changelog = "https://github.com/lumiocraft/trailmend/blob/main/CHANGELOG.md"
 
 [project.scripts]
-lumio-winpath = "lumio_winpath.cli:main"
+trailmend = "trailmend.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,19 +1,19 @@
-# lumio-winpath
+# trailmend
 
-[![CI](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-winpath/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2ea44f) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-winpath?color=555555)](https://github.com/lumiocraft/lumio-winpath/releases)
+[![CI](https://github.com/lumiocraft/trailmend/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/trailmend/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2ea44f) [![Release](https://img.shields.io/github/v/release/lumiocraft/trailmend?color=555555)](https://github.com/lumiocraft/trailmend/releases)
 
 Your Windows PATH is probably a mess. Installers add folders and never remove them. Uninstalled programs leave dead entries. The same folder shows up three times. A variable like `%JAVA_HOME%` points at nothing. And somewhere, an old `python.exe` hides the new one because its folder comes first.
 
-`lumio-winpath` reads your real user and system PATH and tells you exactly what is wrong. It can print a cleaned PATH, or write it for you after saving a backup.
+`trailmend` reads your real user and system PATH and tells you exactly what is wrong. It can print a cleaned PATH, or write it for you after saving a backup.
 
 No dependencies. Python 3.10 or newer.
 
 ## Install
 
-Download the wheel from the [latest release](https://github.com/lumiocraft/lumio-winpath/releases/latest), verify it against `SHA256SUMS`, then install it:
+Download the wheel from the [latest release](https://github.com/lumiocraft/trailmend/releases/latest), verify it against `SHA256SUMS`, then install it:
 
 ```
-pip install lumio_winpath-0.1.2-py3-none-any.whl
+pip install trailmend-0.1.2-py3-none-any.whl
 ```
 
 Python 3.10 or newer is required either way. The wheel needs no Git and no compiler, which is the shortest route on a Windows machine that does not have Git installed.
@@ -21,16 +21,16 @@ Python 3.10 or newer is required either way. The wheel needs no Git and no compi
 From a source checkout instead:
 
 ```
-pip install git+https://github.com/lumiocraft/lumio-winpath
+pip install git+https://github.com/lumiocraft/trailmend
 ```
 
 ## Use
 
 ```
-lumio-winpath                 # audit user and system PATH
-lumio-winpath --fix           # show the cleaned value and every entry it would remove (changes nothing)
-lumio-winpath --apply         # write the cleaned USER PATH, after showing the removals and asking for confirmation
-lumio-winpath --path "C:\a;C:\b"   # analyze any PATH string
+trailmend                 # audit user and system PATH
+trailmend --fix           # show the cleaned value and every entry it would remove (changes nothing)
+trailmend --apply         # write the cleaned USER PATH, after showing the removals and asking for confirmation
+trailmend --path "C:\a;C:\b"   # analyze any PATH string
 ```
 
 With `--apply`: `--yes` skips the confirmation question, `--drop-unavailable` also removes entries on a drive or network share that is not reachable right now, and `--force` is needed to write a result that empties PATH or removes most of it.

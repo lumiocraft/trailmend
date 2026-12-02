@@ -1,7 +1,7 @@
 import contextlib
 import io
 import unittest
-from lumio_winpath.core import analyze, cleaned, expand, normalize, plan
+from trailmend.core import analyze, cleaned, expand, normalize, plan
 
 EXISTING = {"c:", r"c:\windows", r"c:\windows\system32", r"c:\tools", r"c:\users\me\bin"}
 def ex(p):
@@ -84,7 +84,7 @@ class T(unittest.TestCase):
 
     def test_apply_refuses_to_empty_path(self):
         # undefined variables are always dropped, so this cleans to nothing on every platform
-        from lumio_winpath.cli import main
+        from trailmend.cli import main
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             rc = main(["--path", r"%NOPE_A%\bin;%NOPE_B%\bin", "--apply", "--yes"])
@@ -92,7 +92,7 @@ class T(unittest.TestCase):
         self.assertIn("Refusing to write", err.getvalue())
 
     def test_apply_refuses_to_remove_most_of_the_path(self):
-        from lumio_winpath.cli import main
+        from trailmend.cli import main
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             rc = main(["--path", r"C:\Windows;C:\Gone;D:\Gone;E:\Gone", "--apply", "--yes", "--drop-unavailable"])
@@ -104,7 +104,7 @@ class T(unittest.TestCase):
         import os
         import tempfile
         from unittest import mock
-        from lumio_winpath import cli
+        from trailmend import cli
         written = []
         out, err = io.StringIO(), io.StringIO()
         with tempfile.TemporaryDirectory() as home, \
