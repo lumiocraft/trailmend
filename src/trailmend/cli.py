@@ -37,9 +37,11 @@ def write_user_path(value):
                                              SMTO_ABORTIFHUNG, 5000, None)
 
 
-def report_text(scope, value, windows):
-    r = analyze(value, windows=windows, listdir=os.listdir)
+def report_text(scope, value, windows, drives=True):
+    r = analyze(value, windows=windows, listdir=os.listdir, drives=drives)
     lines = [f"[{scope}] {len(r.entries)} entries, {r.length} characters"]
+    if windows and not drives:
+        lines.append("  drive checks skipped (not running on Windows)")
     if r.length > 2047:
         lines.append("  Too long: over 2047 characters. Some programs and setx truncate PATH here.")
     for e in r.missing:
@@ -104,10 +106,11 @@ def main(argv=None):
     p.add_argument("--version", action="version", version=__version__)
     a = p.parse_args(argv)
     windows = os.name == "nt" or (a.path is not None and ";" in a.path)
+    drives = os.name == "nt"
     scopes = {"given": a.path} if a.path is not None else read_scopes()
     total = 0
     for scope, value in scopes.items():
-        text, r = report_text(scope, value, windows)
+        text, r = report_text(scope, value, windows, drives)
         print(text)
         total += r.problems
         if not (a.fix or a.apply):
@@ -117,7 +120,7 @@ def main(argv=None):
                   f" use --fix to preview a cleaned {scope} PATH.")
             continue
         entries = [x for x in value.split(";") if x.strip()]
-        pl = plan(value, windows=windows, drop_missing=not a.keep_missing,
+        pl = plan(value, windows=windows, drives=drives, drop_missing=not a.keep_missing,
                   drop_unavailable=a.drop_unavailable)
         if pl.value == value:
             print("\n  nothing to clean: the PATH is already as short as these rules allow")

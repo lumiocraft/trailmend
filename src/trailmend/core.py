@@ -80,7 +80,8 @@ def root_unreachable(p, exists=os.path.isdir):
     return False
 
 
-def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, pathext=PATHEXT_DEFAULT):
+def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, pathext=PATHEXT_DEFAULT, drives=True):
+    """drives=False skips the unreachable-drive check (use off Windows, where it cannot work)."""
     env = env if env is not None else dict(os.environ)
     sep = ";" if windows else ":"
     r = Report(length=len(value))
@@ -106,7 +107,7 @@ def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, p
             seen[key] = i
         target = key.strip('"') if not windows else e.expanded.strip().strip('"')
         if not exists(target):
-            if windows and root_unreachable(target, exists):
+            if windows and drives and root_unreachable(target, exists):
                 r.unavailable.append(e)
             else:
                 r.missing.append(e)
@@ -129,10 +130,11 @@ def analyze(value, env=None, windows=True, exists=os.path.isdir, listdir=None, p
     return r
 
 
-def plan(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False):
+def plan(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False, drives=True):
     """Work out the cleaned PATH and exactly which entries would go, and why.
 
     Entries on an unreachable drive or network share are kept unless drop_unavailable is set.
+    drives=False skips the unreachable-drive check (use off Windows, where it cannot work).
     """
     env = env if env is not None else dict(os.environ)
     sep = ";" if windows else ":"
@@ -154,7 +156,7 @@ def plan(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True,
             continue
         seen.add(key)
         if drop_missing and not exists(ex):
-            if root_unreachable(ex, exists):
+            if drives and root_unreachable(ex, exists):
                 if not drop_unavailable:
                     kept_unavailable.append(raw)
                 else:
@@ -167,6 +169,6 @@ def plan(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True,
     return Plan(sep.join(out), removed, kept_unavailable)
 
 
-def cleaned(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False):
+def cleaned(value, env=None, windows=True, exists=os.path.isdir, drop_missing=True, drop_unavailable=False, drives=True):
     """Return PATH without blanks, duplicates and (optionally) missing dirs. Keeps order and %VARS%."""
-    return plan(value, env, windows, exists, drop_missing, drop_unavailable).value
+    return plan(value, env, windows, exists, drop_missing, drop_unavailable, drives).value
