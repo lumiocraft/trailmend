@@ -39,7 +39,8 @@ def write_user_path(value):
 
 def report_text(scope, value, windows, drives=True):
     r = analyze(value, windows=windows, listdir=os.listdir, drives=drives)
-    lines = [f"[{scope}] {len(r.entries)} entries, {r.length} characters"]
+    total = len(r.entries) + len(r.empty)
+    lines = [f"[{scope}] {total} entries, {r.length} characters"]
     if windows and not drives:
         lines.append("  drive checks skipped (not running on Windows)")
     if r.length > 2047:

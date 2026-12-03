@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Fix: the `[given]` line counted only non-empty items, so a PATH with an empty item reported one entry fewer than the cleanup preview ("9 entries" but "remove 5 of 10"). Both lines now count every entry, the empty one included, and the README screenshots were re-rendered from the fixed build.
+
 ## 0.1.4 - 2026-12-03
 
 Release re-cut so the download file names match the product name. No code change from the previous version.
