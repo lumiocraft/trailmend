@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 - 2026-12-03
+
+Release re-cut so the download file names match the product name. No code change from the previous version.
+
 ## 0.1.3
 
 - Fix: `--apply` on Windows now plans and writes only the user PATH. Before, the machine PATH was planned too, so a refusal for the machine PATH could print "Nothing was written" and exit 2 after the user PATH had already been written. The machine PATH is reported, never written.
