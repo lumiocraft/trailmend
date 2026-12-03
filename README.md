@@ -53,7 +53,7 @@ Exit codes: `0` no problems found, `1` problems found (or nothing written), `2` 
 - `--apply` shows the exact list of entries it will remove, then asks you to type `yes`. Nothing is written until you do.
 - `--apply` saves your old value to `path-backup-user-<time>.txt` in your home folder first, and prints where that file is.
 - It refuses to write a PATH that would be empty, and refuses when the change would remove most of the entries, unless you pass `--force`.
-- Entries on a drive or network share that is not reachable right now are kept. An unplugged USB disk or an offline `\\server\share` is not a dead folder, and the entry works again when the drive comes back. Use `--drop-unavailable` if you really want those removed.
+- Entries on a drive or network share that is not reachable right now are kept. An unplugged USB disk or an offline `\\server\share` is not a dead folder, and the entry works again when the drive comes back. Use `--drop-unavailable` if you really want those removed. Use `--keep-missing` to keep folders that do not exist at all, for a PATH you are only previewing or one built for another machine.
 - `%VARIABLES%` stay as variables, and the registry type stays expandable.
 - Variables that are not defined are dropped, so check the printed result when you rely on a variable set later at runtime.
 

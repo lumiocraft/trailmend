@@ -119,7 +119,8 @@ def main(argv=None):
             print(f"\n  {scope} PATH is reported only. --apply never writes it (it needs admin rights);"
                   f" use --fix to preview a cleaned {scope} PATH.")
             continue
-        entries = [x for x in value.split(";") if x.strip()]
+        sep = ";" if windows else ":"
+        entries = value.split(sep)
         pl = plan(value, windows=windows, drives=drives, drop_missing=not a.keep_missing,
                   drop_unavailable=a.drop_unavailable)
         if pl.value == value:
