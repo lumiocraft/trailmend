@@ -8,7 +8,7 @@ version = "0.1.4"
 description = "Audit and clean your PATH: missing folders, duplicates, undefined variables, hidden programs. Windows first."
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Lumio" }]
+authors = [{ name = "Lumiocraft" }]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
