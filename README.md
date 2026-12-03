@@ -13,7 +13,7 @@ No dependencies. Python 3.10 or newer.
 Download the wheel from the [latest release](https://github.com/lumiocraft/trailmend/releases/latest), verify it against `SHA256SUMS`, then install it:
 
 ```
-pip install trailmend-0.1.2-py3-none-any.whl
+pip install trailmend-0.1.4-py3-none-any.whl
 ```
 
 Python 3.10 or newer is required either way. The wheel needs no Git and no compiler, which is the shortest route on a Windows machine that does not have Git installed.
@@ -75,8 +75,6 @@ python -m unittest discover -s tests -v
 The CI runs the tests on Linux and Windows.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
-
-MIT licensed. Made by Lumio.
 
 ---
 
