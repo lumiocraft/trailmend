@@ -17,7 +17,9 @@ jobs:
       - name: Report on the runner PATH (exit 1 only means it found problems)
         shell: bash
         run: trailmend || test $? -eq 1
-      - run: trailmend --path "C:\Windows;C:\Windows;C:\DoesNotExist" --fix
+      - name: Preview a cleaned PATH (exit 1 only means it found problems)
+        shell: bash
+        run: trailmend --path "C:\Windows;C:\Windows;C:\DoesNotExist" --fix || test $? -eq 1
   registry-smoke:
     # Disposable GitHub runner only: this writes that runner's own user PATH, never a person's.
     runs-on: windows-latest
